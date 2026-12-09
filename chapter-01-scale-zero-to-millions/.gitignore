@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+labs/cookies*.txt
+.DS_Store
