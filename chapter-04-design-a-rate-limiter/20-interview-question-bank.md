@@ -163,3 +163,7 @@ Practice aloud; then explain the reasoning and failure implications. Product-com
 | 110 | What is the next design deep dive? | Shared quota consistency across regions/shards, hot-key handling, allocations, failover correctness, performance and operational trade-offs; exactness and latency may conflict. |
 
 For deeper scenario practice, see [18 — Incident playbooks](18-incident-playbooks.md) and [19 — Mock interview](19-mock-interview.md).
+
+## Expanded practice
+
+Continue with [Long-form interview practice](deep-dives/interview-answers.md) for step-by-step senior-level reasoning and follow-up questions.

@@ -81,3 +81,7 @@ redis-cli SLOWLOG GET 10
 Use approved contexts/credentials and actual namespace; sample logs across replicas and traces. Do not assume one deployment log represents every pod. Metrics may be delayed or missing; verify customer outcome separately.
 
 Next: [19 — Mock interview](19-mock-interview.md).
+
+## Expanded practice
+
+Continue with [Extended incident investigations](deep-dives/incident-investigations.md) for step-by-step senior-level reasoning and follow-up questions.

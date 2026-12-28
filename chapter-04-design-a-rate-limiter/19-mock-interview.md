@@ -69,3 +69,7 @@ Draw [high-level architecture](09-high-level-architecture.md). Client → edge �
 Start with identity and exactness. Pick the right algorithm per policy. Central gateway for consistent enforcement, local rule cache and Redis for atomic shared state. Explain the allowed/429/unknown flow. Estimate traffic, counter memory, and measured shard capacity. Include bounded retries, fail-open/closed trade-off, concurrency and HPA. End with observability, fault tests and scaling bottlenecks.
 
 Next: [20 — Interview question bank](20-interview-question-bank.md).
+
+## Expanded practice
+
+Continue with [Long-form interview practice](deep-dives/interview-answers.md) for step-by-step senior-level reasoning and follow-up questions.

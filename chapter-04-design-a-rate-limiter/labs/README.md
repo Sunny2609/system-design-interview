@@ -13,7 +13,7 @@ python3 capacity.py --users 1000000 --requests 100
 python3 retry_policy.py
 ```
 
-Read the [Python walkthrough](python/README.md) for line-by-line concepts. The demo contrasts fixed-window and sliding-log boundary traffic, token refill, both sliding-counter rounding policies and a paced leaky queue. The code is purposely a single policy instance; create independent instances by identity for local experimentation. No persistent HTTP service, distributed synchronization, config reload or identity registry is provided. Time inputs are deterministic; production must choose safe authoritative time, not accept arbitrary client timestamps. Locks protect only local model state.
+Read the [Python walkthrough](python/README.md) for line-by-line concepts. The demo contrasts fixed-window and sliding-log boundary traffic, token refill, both sliding-counter rounding policies and a paced leaky queue. The code is purposely a single policy instance; create independent instances by identity for local experimentation. The separate [HTTP gateway lab](http/README.md) demonstrates a local request/response service. These algorithm models themselves do not implement a persistent HTTP service, distributed synchronization, config reload or identity registry. Time inputs are deterministic; production must choose safe authoritative time, not accept arbitrary client timestamps. Locks protect only local model state.
 
 Expected examples: fixed 10 vs sliding log 5 admissions across boundary; estimate 6.5, floor allow vs projected reject; memory 10 GB vs 0.200 GB. Tests cover timestamp boundary, same-time requests, rolling invariant, weighted token cost, window skip, local concurrent calls, backwards clock, queue pacing and retry hints.
 

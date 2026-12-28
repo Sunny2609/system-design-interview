@@ -1,4 +1,4 @@
-# Design a Rate Limiter — System Design Interview Notes
+# Design a Rate Limiter — Senior SRE / DevOps System Design Study Guide
 **DevOps · SRE · Platform Engineering · Kubernetes · AI Infrastructure**
 
 Original study guide for the rate-limiting topics associated with Chapter 4 of Alex Xu's *System Design Interview – An Insider's Guide, Volume 1*. The explanations, architecture, examples and exercises are independently written; this is not a reproduction or a substitute for the book.
@@ -54,10 +54,25 @@ In a real external-decision architecture the gateway calls the rate-limiter serv
 | 19 | [Mock interview](19-mock-interview.md) | 45-minute walkthrough and follow-ups |
 | 20 | [Question bank](20-interview-question-bank.md) | 110 practice Q&A |
 | 21 | [Revision cheat sheet](21-revision-cheatsheet.md) | Recall formulas and decisions |
+| — | [Deep-dive investigations and answers](deep-dives/README.md) | Extended practice |
 | — | [Labs](labs/README.md) | Runnable Python, Redis Lua examples and test instructions |
 | — | [Diagrams index](diagrams/README.md) | Redraw the most important flows |
 | — | [Study continuation](22-next-session.md) | Explicitly deferred advanced topics |
 | — | [References](23-references.md) | Primary documentation for further reading |
+
+## Expanded edition — how to use the material
+
+This edition retains the earlier quick-reference content and adds substantive technical walkthroughs under **Deep dive** headings in the same files. Read those sections before using the question bank. The numerical examples are based on stated assumptions, and the production discussions distinguish normal operation from degraded behavior. The goal is to be able to independently derive the design on a whiteboard and reason about its reliability.
+
+| Learning activity | Material |
+|---|---|
+| Simulate decisions by hand | Algorithm walkthroughs in 03–07 |
+| Trace a request from edge to Redis and backend | 09 and 10, including a second-by-second failure walkthrough |
+| Derive capacity, memory and concurrency | 11, including an internally consistent regional sizing case |
+| Design and roll out policies | 12–16 |
+| Diagnose and mitigate failures | 17–18, [extended incident investigations](deep-dives/incident-investigations.md) |
+| Practice long technical answers | 19–20, including [20 extended technical answers](deep-dives/interview-answers.md) |
+| Try it on a local machine | [HTTP gateway practical](labs/http/README.md), plus original Python and Lua exercises |
 
 ## Learning method
 
@@ -72,3 +87,5 @@ All rates, costs, thresholds, architectures and SLO numbers are illustrative unl
 
 ## Contents and navigation
 The numbered Markdown files are deliberately flat to match a chapter-based repository. GitHub renders the Mermaid code blocks automatically. The labs contain standalone code and no credentials. No existing repository files need to be changed; optionally link this folder from the root README.
+
+See [validation and known limitations](VALIDATION.md) for the checks completed on this edition.

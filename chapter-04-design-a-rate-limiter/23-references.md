@@ -14,3 +14,5 @@ Primary documentation for verification and deeper study (external reading, not c
 - Mermaid: [syntax documentation](https://mermaid.js.org/intro/).
 
 Consult documentation for your chosen gateway or Redis deployment version before implementing real infrastructure. Examples and thresholds in this repository are intentionally vendor-neutral and illustrative.
+
+- Additional architecture references: [Envoy rate limit filter](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/http/http_filters/rate_limit_filter), [Redis EVAL](https://redis.io/docs/latest/commands/eval/), [Redis replication](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/), [Google SRE: Handling overload](https://sre.google/sre-book/handling-overload/).
