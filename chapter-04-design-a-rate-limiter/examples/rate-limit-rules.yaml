@@ -1,0 +1,36 @@
+# Illustrative schema only: not directly accepted by a specific gateway.
+version: "2026-12-28-study-v1"
+domain: banking-example
+rules:
+  - policy_id: login-attempt
+    route: "POST:/v1/login"
+    identity: trusted-login-target
+    algorithm: sliding_log
+    limit: 5
+    window_seconds: 60
+    failure_mode: fail_closed
+    accounting: attempts-admitted-to-login-check
+  - policy_id: balance-read
+    route: "GET:/v1/balance"
+    identity: authenticated-user
+    algorithm: sliding_counter
+    limit: 100
+    window_seconds: 60
+    decision_policy: projected_estimate
+    failure_mode: bounded_local_fallback
+  - policy_id: tenant-read
+    route: "GET:/v1/balance"
+    identity: verified-tenant
+    algorithm: token_bucket
+    capacity: 100
+    refill_per_second: 150
+    failure_mode: bounded_local_fallback
+  - policy_id: service-protection
+    route: "GET:/v1/balance"
+    identity: service
+    algorithm: token_bucket
+    capacity: 500
+    refill_per_second: 15000
+    failure_mode: bounded_local_fallback
+# Real deployment requires scope-specific fallback allocation, tested limits,
+# authenticated descriptors, policy combination semantics and approved defaults.

@@ -1,0 +1,11 @@
+# Illustrative dashboard queries; run individually, adapt metric names.
+# Rejection percent (handle zero/absent traffic in actual dashboard)
+100 * sum(rate(rate_limiter_decisions_total{outcome="quota_denied"}[5m])) / sum(rate(rate_limiter_decisions_total[5m]))
+# P99 in seconds
+histogram_quantile(0.99, sum by (le) (rate(rate_limiter_duration_seconds_bucket[5m])))
+# Dependency errors grouped by bounded reason
+sum by (reason) (rate(rate_limiter_dependency_errors_total[5m]))
+# Retry amplification ratio
+sum(rate(http_client_retries_total[5m])) / sum(rate(http_client_original_requests_total[5m]))
+# Fallback activity
+sum(rate(rate_limiter_decisions_total{outcome="fallback"}[5m]))
